@@ -1,0 +1,50 @@
+[project]
+name = "design-resources-guide"
+version = "0.1.0"
+description = "設計資源中文使用教學網站（以 bradtraversy/design-resources-for-developers 為資料來源）"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-bdd>=8",        # 讓中文 .feature 規格直接變成測試
+    "pytest-cov>=6",        # 覆蓋率
+    "ruff>=0.8",            # 靜態檢查
+]
+e2e = [
+    "axe-playwright-python>=0.1.10",
+    "playwright>=1.66.1",
+    "pytest>=9.2.0",
+    "pytest-bdd>=9.0.1",
+    "pytest-playwright>=0.10.0",
+]
+mutation = ["mutmut>=3"]    # 變異測試
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+disable_test_id_escaping_and_forfeit_all_rights_to_community_support = true
+
+[tool.coverage.run]
+source = ["app"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mutmut]
+source_paths = ["app/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+also_copy = ["specs/", "readme.md", "content/"]
+
+[tool.uv]
+package = false
