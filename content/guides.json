@@ -1,0 +1,452 @@
+{
+  "themes": [
+    {"id": "assets", "zh": "圖片與素材", "summary": "插圖、照片、影片、音樂、樣機：讓畫面不再空蕩蕩。"},
+    {"id": "basics", "zh": "字型、色彩與圖示", "summary": "決定網站「長什麼樣子」的三大基本功。"},
+    {"id": "css", "zh": "CSS、動畫與圖表", "summary": "不用從零寫樣式：框架、版型、動畫和資料圖表。"},
+    {"id": "components", "zh": "現成元件庫", "summary": "按鈕、表單、對話框都做好了，依你用的框架挑一套。"},
+    {"id": "tools", "zh": "設計與開發工具", "summary": "線上編輯器、下載軟體、壓縮圖片、瀏覽器外掛與 AI 工具。"},
+    {"id": "inspiration", "zh": "靈感與設計規範", "summary": "看別人怎麼做、照大公司的規範做，少走冤枉路。"}
+  ],
+  "categories": {
+    "ui-graphics": {
+      "zh": "UI 圖像素材", "theme": "assets",
+      "what": "現成的插圖、人物、背景花紋、頭像和介面草稿，格式有 SVG、PNG、Figma 等。",
+      "when": "網站首頁太單調、想加一張插圖或背景花紋，或想參考別人的介面怎麼排。",
+      "steps": ["先想好要什麼：插圖、背景花紋，還是頭像。", "到推薦的網站挑一張，能改顏色的先換成你的主色。", "下載 SVG（放大不會糊），放進網頁的 <img> 或當 CSS 背景。"],
+      "caution": "每個網站授權不同：下載前看一下是否可商用、要不要標註作者。",
+      "picks": [
+        {"name": "Undraw.co", "why": "上千張扁平風插圖，可以直接在網站上換成你的主色，免費可商用。"},
+        {"name": "Humaaans", "why": "可以自由組合髮型、衣服、姿勢的人物插圖，做「關於我們」很好用。"},
+        {"name": "Hero Patterns", "why": "可重複的 SVG 背景花紋，複製一段 CSS 就能用。"},
+        {"name": "Boring Avatars", "why": "依名字自動產生可愛的頭像，做使用者預設大頭貼很方便。"}
+      ]
+    },
+    "fonts": {
+      "zh": "字型", "theme": "basics",
+      "what": "免費字型網站，以及幫你挑字型、配字型、辨識字型的工具。",
+      "when": "想讓網站的標題和內文更好看、更有個性，或看到一個喜歡的字想知道是什麼字。",
+      "steps": ["到 Google Fonts 挑一套標題字、一套內文字（最多兩套就好）。", "複製它給你的 <link> 貼進 HTML 的 <head>。", "在 CSS 寫 font-family: '字型名稱', sans-serif; 就生效了。"],
+      "caution": "中文字型檔案很大，網頁上建議用 Google Fonts 的 Noto Sans TC 這類有自動切割的服務；字型授權要看是否允許網頁嵌入。",
+      "picks": [
+        {"name": "Google Fonts", "why": "最常用的免費字型庫，含中文 Noto 系列，一行 <link> 就能用。"},
+        {"name": "Fontjoy", "why": "按一下就幫你配好「標題＋內文」的字型組合，新手不用煩惱怎麼搭。"},
+        {"name": "Fontshare", "why": "品質很高的免費商用字型，做作品集很加分。"},
+        {"name": "What Font Finder", "why": "看到喜歡的字，用它查出是哪一套字型。"}
+      ]
+    },
+    "colors": {
+      "zh": "色彩與配色", "theme": "basics",
+      "what": "配色產生器、漸層、色票，還有檢查文字和背景對比夠不夠的工具。",
+      "when": "不知道網站要用什麼顏色、想要好看的漸層，或擔心文字看不清楚。",
+      "steps": ["用 Coolors 按空白鍵隨機產生配色，喜歡的顏色按鎖頭固定。", "挑 1 個主色、1 個強調色，其他用灰階。", "用對比檢查工具確認文字顏色在背景上看得清楚（至少 4.5:1）。"],
+      "caution": "顏色越少越好看；一定要檢查對比，色弱或在陽光下看手機的人才看得清楚。",
+      "picks": [
+        {"name": "Coolors", "why": "按空白鍵就換一組配色，可以鎖定喜歡的顏色再繼續換。"},
+        {"name": "Color Hunt", "why": "別人挑好的四色配色，看了就能直接套用。"},
+        {"name": "UI Gradients", "why": "整理好的漸層色，可以直接複製 CSS。"},
+        {"name": "whocanuse", "why": "輸入文字和背景色，告訴你哪些視力狀況的人看得清楚。"}
+      ]
+    },
+    "icons": {
+      "zh": "圖示", "theme": "basics",
+      "what": "SVG／PNG 圖示庫，例如購物車、搜尋、設定這類小圖。",
+      "when": "按鈕、選單、功能列表需要小圖示來幫助辨識。",
+      "steps": ["挑一套風格一致的圖示庫（整個網站只用同一套）。", "搜尋關鍵字（英文，例如 search、cart）。", "複製 SVG 程式碼貼進 HTML，或下載 SVG 檔。"],
+      "caution": "同一個網站混用多套圖示會很亂；只有圖示沒有文字的按鈕要加 aria-label，讀螢幕軟體才知道它是什麼。",
+      "picks": [
+        {"name": "Lucide", "why": "線條簡潔、數量多、開源，是現在最常見的介面圖示風格。"},
+        {"name": "Heroicons", "why": "Tailwind 團隊做的，提供線條和實心兩種，直接複製 SVG。"},
+        {"name": "Tabler Icons", "why": "超過四千個免費 SVG 圖示，筆畫粗細可以調整。"},
+        {"name": "Icones", "why": "一次搜尋上百套圖示庫，找不到圖示時先來這裡。"}
+      ]
+    },
+    "logos": {
+      "zh": "品牌標誌", "theme": "basics",
+      "what": "各大公司、技術、付款方式的標誌（Logo）SVG，以及簡單的 Logo 製作工具。",
+      "when": "網站要放「支援 Visa／LINE Pay」、「使用技術」的標誌，或想幫自己的小作品做個 Logo。",
+      "steps": ["用 LogoSear.ch 或 VectorLogoZone 搜尋品牌名稱。", "下載 SVG 版本。", "放進網頁，大小用 CSS 控制。"],
+      "caution": "別人的品牌標誌只能用來「指出」那個品牌，不可以改顏色變形或讓人以為是官方合作。",
+      "picks": [
+        {"name": "VectorLogoZone", "why": "大量科技公司與工具的標準 SVG 標誌。"},
+        {"name": "LogoSear.ch", "why": "一次搜尋多個標誌庫。"},
+        {"name": "Payment System Logos", "why": "各種付款方式的標誌，做購物網站結帳頁會用到。"}
+      ]
+    },
+    "favicons": {
+      "zh": "網站小圖示 Favicon", "theme": "basics",
+      "what": "產生瀏覽器分頁上那個小圖示（favicon）的工具。",
+      "when": "網站快完成、想讓分頁上出現自己的圖示，而不是空白。",
+      "steps": ["準備一張正方形圖片，或用一個字母／emoji。", "丟進 Favicon.io 或 RealFaviconGenerator 產生各種尺寸。", "把檔案放進網站根目錄，把它給你的 <link> 貼進 <head>。"],
+      "caution": "記得同時產生手機桌面用的大尺寸圖示（apple-touch-icon）。",
+      "picks": [
+        {"name": "Favicon.io", "why": "用文字、emoji 或圖片產生 favicon，最簡單。"},
+        {"name": "RealFaviconGenerator", "why": "一次產生所有平台需要的尺寸，並給你要貼的 HTML。"},
+        {"name": "Maskable.app Editor", "why": "檢查手機桌面圖示會不會被裁掉。"}
+      ]
+    },
+    "icon-fonts": {
+      "zh": "圖示字型", "theme": "basics",
+      "what": "把圖示做成字型來用：引入一個 CSS，就能用 <i class=\"...\"> 顯示圖示。",
+      "when": "想快速在很多地方放圖示，不想一個一個複製 SVG。",
+      "steps": ["在 <head> 加入圖示字型的 CDN 連結。", "到官網查圖示名稱。", "寫 <i class=\"fa-solid fa-house\"></i> 這類標籤就會出現圖示。"],
+      "caution": "圖示字型會載入整套字型，現在多數專案改用 SVG 圖示；只用幾個圖示時，選上面「圖示」分類更省流量。",
+      "picks": [
+        {"name": "Font Awesome", "why": "最有名的圖示字型，教學文章最多，新手最容易找到答案。"},
+        {"name": "Material Icons", "why": "Google 的圖示，搭配 Material 風格的網站最自然。"},
+        {"name": "Boxicons", "why": "免費、風格簡單、同時提供字型和 SVG。"},
+        {"name": "Devicon", "why": "各種程式語言和開發工具的圖示，做作品集「技術」區塊必備。"}
+      ]
+    },
+    "stock-photos": {
+      "zh": "免費照片圖庫", "theme": "assets",
+      "what": "可以免費下載的高畫質照片，以及產生暫用圖片的服務。",
+      "when": "網站需要大圖、背景照片，或開發時需要先放一張暫用圖。",
+      "steps": ["用英文關鍵字搜尋（例如 coffee、office）。", "挑橫圖還是直圖，下載適合的尺寸（不要下載原始最大圖）。", "下載後先壓縮（見「圖片壓縮」分類）再放進網站。"],
+      "caution": "照片裡有人或品牌時，商業用途要特別小心；暫用圖服務（Lorem Picsum）只適合開發中使用。",
+      "picks": [
+        {"name": "Unsplash", "why": "質感最好的免費照片庫，可商用、不用標註（標註是禮貌）。"},
+        {"name": "Pexels", "why": "照片和影片都有，搜尋中文也找得到。"},
+        {"name": "Lorem Picsum", "why": "寫 https://picsum.photos/600/400 就有一張暫用圖，開發時超方便。"},
+        {"name": "Openverse", "why": "搜尋各種創用 CC 授權的圖片，會清楚寫出授權。"}
+      ]
+    },
+    "stock-videos": {
+      "zh": "免費影片素材", "theme": "assets",
+      "what": "可以免費下載的短影片，常用在首頁背景影片。",
+      "when": "想做一個有動態背景影片的首頁，或簡報需要一段影片。",
+      "steps": ["搜尋關鍵字，挑 10～20 秒、畫面不要太亂的影片。", "下載 720p 或 1080p（網頁不需要 4K）。", "用 <video autoplay muted loop playsinline> 放進網頁。"],
+      "caution": "背景影片很耗流量，手機上可以改用一張圖；記得加 muted，不然瀏覽器不會自動播放。",
+      "picks": [
+        {"name": "Pexels", "why": "影片量大、品質穩定、免費可商用。"},
+        {"name": "Coverr.co", "why": "專門做「網站背景影片」，長度和構圖都適合。"},
+        {"name": "Mix Kit", "why": "影片、音樂、音效都有，授權寫得很清楚。"}
+      ]
+    },
+    "stock-music--sound-effects": {
+      "zh": "免費音樂與音效", "theme": "assets",
+      "what": "可以免費使用的背景音樂與音效（按鈕聲、提示音）。",
+      "when": "做影片、簡報、小遊戲，或網頁需要提示音。",
+      "steps": ["先想好情緒（輕鬆、熱血、溫馨）和長度。", "在網站上試聽、確認授權。", "下載 MP3，網頁上用 <audio> 播放。"],
+      "caution": "很多音樂要求標註作者（CC BY）；放上 YouTube 前要確認可以用在影片平台。",
+      "picks": [
+        {"name": "YouTube Studio Audio Library", "why": "YouTube 官方的免費音樂，用在 YouTube 影片最安心。"},
+        {"name": "Freesound", "why": "社群分享的大量音效，授權條件每個都有寫。"},
+        {"name": "Pixabay", "why": "音樂和音效都免費可商用、不用標註。"}
+      ]
+    },
+    "vectors--clip-art": {
+      "zh": "向量圖與美工圖", "theme": "assets",
+      "what": "向量插圖、去背 PNG、波浪與幾何背景產生器。",
+      "when": "需要裝飾用的圖形、區塊之間的波浪分隔線，或一個抽象背景。",
+      "steps": ["決定要現成圖（Vecteezy、Freepik）還是產生器（Haikei、SVG wave）。", "用產生器時調整顏色和形狀，直接看到結果。", "下載 SVG 或複製程式碼放進網頁。"],
+      "caution": "Freepik 等網站的免費版通常要標註作者；產生器做出來的圖一般可以自由使用。",
+      "picks": [
+        {"name": "Haikei", "why": "產生波浪、斑點、層疊等抽象背景，調一調就是一張好看的背景。"},
+        {"name": "SVG wave", "why": "做區塊之間的波浪分隔線，複製 SVG 就能用。"},
+        {"name": "blob", "why": "產生圓潤不規則的色塊，放在標題後面很活潑。"},
+        {"name": "Vecteezy", "why": "大量向量插圖，有免費和付費，下載前看標示。"}
+      ]
+    },
+    "product--image-mockups": {
+      "zh": "產品樣機", "theme": "assets",
+      "what": "把你的網頁截圖套進手機、筆電畫面裡，做成好看的展示圖。",
+      "when": "做作品集、簡報或社群貼文，想展示「網站在手機上的樣子」。",
+      "steps": ["把網站截圖（或用工具直接輸入網址）。", "選手機、筆電或瀏覽器外框。", "下載展示圖，放進作品集或簡報。"],
+      "caution": "樣機只是展示用，不代表網站真的在手機上這樣顯示；真的要測請用瀏覽器的手機模式。",
+      "picks": [
+        {"name": "Screenshot.rocks", "why": "幫截圖加上瀏覽器或手機外框，幾秒鐘完成。"},
+        {"name": "Mockuphone", "why": "選手機型號，上傳截圖就有逼真的手機樣機。"},
+        {"name": "Screely", "why": "幫截圖加漂亮的背景和陰影，社群分享很好看。"}
+      ]
+    },
+    "html--css-templates": {
+      "zh": "網站版型範本", "theme": "css",
+      "what": "免費下載的完整網站範本（HTML＋CSS），改文字和圖片就能用。",
+      "when": "想很快做出一個好看的形象網站、活動頁或作品集，或想看完整網站怎麼寫。",
+      "steps": ["挑一個和你目的接近的範本（作品集、商店、活動頁）。", "下載解壓縮，用瀏覽器打開 index.html 看看。", "改掉文字、圖片、顏色，再上傳到 GitHub Pages 之類的空間。"],
+      "caution": "很多範本要求保留頁尾的作者連結（看授權說明）；拿來學習時，可以打開程式碼看它怎麼排版。",
+      "picks": [
+        {"name": "HTML5Up", "why": "設計感很好、響應式、CC 授權，只要標註作者。"},
+        {"name": "Start Bootstrap", "why": "Bootstrap 做的各種範本，學 Bootstrap 時拿來改最好上手。"},
+        {"name": "Onepagelove", "why": "專收「一頁式網站」範本與案例，做活動頁很適合。"},
+        {"name": "Cruip", "why": "Tailwind CSS 做的現代風範本，有免費版。"}
+      ]
+    },
+    "css-frameworks": {
+      "zh": "CSS 框架", "theme": "css",
+      "what": "寫好的一大套 CSS 樣式，套上 class 名稱就有好看的按鈕、表格、版面。",
+      "when": "不想從零寫 CSS，想快速做出整齊、手機也好看的網頁。",
+      "steps": ["新手先挑一套：Bootstrap（現成元件多）或 Pico.css（什麼 class 都不用寫）。", "在 <head> 貼上官網提供的 CDN 連結。", "照官網文件，把範例程式碼貼進頁面再改。"],
+      "caution": "一個專案用一套就好，混用會互相打架；Tailwind 需要另外學它的寫法，但很受業界歡迎。",
+      "picks": [
+        {"name": "Bootstrap", "why": "最多人用、教學最多，按鈕、表單、格線都有。"},
+        {"name": "Tailwind CSS", "why": "用很多小 class 組合出樣式，業界非常流行，適合想深入學的人。"},
+        {"name": "Pico.css", "why": "幾乎不用寫 class，原本的 HTML 就自動變好看，最適合新手。"},
+        {"name": "Bulma", "why": "只有 CSS、沒有 JavaScript，class 名稱好懂。"}
+      ]
+    },
+    "css-methodologies": {
+      "zh": "CSS 寫法規範", "theme": "css",
+      "what": "幫 CSS class 命名與分類的方法，讓專案變大時樣式不會亂掉。",
+      "when": "CSS 越寫越長、改一個地方別的地方跟著壞掉的時候。",
+      "steps": ["先讀 BEM：區塊__元素--狀態 的命名方式。", "拿自己的一個卡片元件，照 BEM 重新命名 class。", "團隊一起約定用同一種寫法。"],
+      "caution": "這是「寫法」不是工具，不用安裝；用了 Tailwind 這類框架時通常不需要。",
+      "picks": [
+        {"name": "BEM", "why": "最普及的命名方法，例如 card__title--big，一看就知道屬於誰。"},
+        {"name": "CUBE", "why": "比較新、比較彈性的方法，適合想了解現代 CSS 思維的人。"},
+        {"name": "SMACSS", "why": "教你把 CSS 分成基礎、版面、模組、狀態幾類來管理。"}
+      ]
+    },
+    "css-animations": {
+      "zh": "CSS 動畫", "theme": "css",
+      "what": "現成的 CSS 動畫效果和動畫產生器（淡入、彈跳、載入中轉圈）。",
+      "when": "想讓按鈕、標題、圖片有一點動態，或需要「載入中」的動畫。",
+      "steps": ["在 Animista 或 Animate.css 預覽效果。", "複製產生的 @keyframes 和 class，或引入 Animate.css。", "把 class 加到要動的元素上。"],
+      "caution": "動畫一點點就好；記得尊重「減少動態」設定（prefers-reduced-motion），有人看動畫會頭暈。",
+      "picks": [
+        {"name": "Animate.css", "why": "加一個 class 就有動畫，例如 animate__fadeIn。"},
+        {"name": "Animista", "why": "在網頁上調整動畫參數，直接產生 CSS 程式碼。"},
+        {"name": "Hover.css", "why": "滑鼠移上去的各種效果，按鈕馬上變生動。"},
+        {"name": "CSS Loaders & Spinners", "why": "現成的「載入中」動畫。"}
+      ]
+    },
+    "javascript-animation-libraries": {
+      "zh": "JavaScript 動畫函式庫", "theme": "css",
+      "what": "用 JavaScript 做複雜動畫、捲動效果、輪播圖、3D 的函式庫。",
+      "when": "CSS 動畫做不到：捲到某處才出現、輪播圖、打字效果、3D 場景。",
+      "steps": ["想清楚要的效果（捲動出現、輪播、打字）。", "挑對應的函式庫，從官網複製 CDN 和最簡單的範例。", "先讓範例動起來，再改成你的內容。"],
+      "caution": "每多一個函式庫，網頁就變慢一點；只需要淡入時用 CSS 就好。",
+      "picks": [
+        {"name": "GSAP", "why": "專業級動畫函式庫，現在完全免費，教學資源非常多。"},
+        {"name": "Swiperjs", "why": "最常用的輪播圖，手機滑動手感好。"},
+        {"name": "Animate On Scroll", "why": "捲到那裡才淡入，只要加 data-aos 屬性。"},
+        {"name": "Typed.js", "why": "做出「一個字一個字打出來」的標題效果。"}
+      ]
+    },
+    "javascript-chart-libraries": {
+      "zh": "JavaScript 圖表", "theme": "css",
+      "what": "把數字資料畫成長條圖、折線圖、圓餅圖的函式庫。",
+      "when": "網頁要顯示統計數字、報表或儀表板。",
+      "steps": ["新手從 Chart.js 開始：引入 CDN、放一個 <canvas>。", "照範例填入你的標籤和數字。", "需要更多互動或大量資料，再換 ECharts 或 D3。"],
+      "caution": "圖表要有標題和單位；顏色不要只靠紅綠區分（色弱的人分不出來）。",
+      "picks": [
+        {"name": "ChartJS", "why": "最容易上手的圖表函式庫，十幾行就有一張圖。"},
+        {"name": "Echarts", "why": "功能強大、中文文件完整，做儀表板很合適。"},
+        {"name": "ApexCharts.Js", "why": "預設就很好看，互動效果豐富。"},
+        {"name": "Data Driven Documents (D3)", "why": "什麼圖都畫得出來，但要花時間學，適合進階。"}
+      ]
+    },
+    "ui-components--kits": {
+      "zh": "UI 元件與套件", "theme": "components",
+      "what": "現成的介面元件（卡片、導覽列、提示框、載入動畫），多數不綁定特定框架。",
+      "when": "寫純 HTML／Tailwind 時，想直接複製好看的區塊來用。",
+      "steps": ["先確認你用的是純 CSS、Bootstrap 還是 Tailwind。", "到對應的元件網站找區塊（例如導覽列、價格表）。", "複製程式碼貼上，改文字和顏色。"],
+      "caution": "注意元件需要的框架（很多是 Tailwind 專用）；複製前看一下授權。",
+      "picks": [
+        {"name": "daisyUI", "why": "Tailwind 的元件外掛，class 名稱像 btn、card 很好記。"},
+        {"name": "Flowbite", "why": "大量 Tailwind 元件，有完整中文社群教學。"},
+        {"name": "HyperUI", "why": "免費的 Tailwind 區塊，直接複製貼上。"},
+        {"name": "uiverse", "why": "社群做的各種創意按鈕、卡片，純 CSS 可直接用。"}
+      ]
+    },
+    "react-ui-libraries": {
+      "zh": "React 元件庫", "theme": "components",
+      "what": "給 React 用的元件庫，裝好就有按鈕、表單、對話框等元件。",
+      "when": "你的專案是用 React（或 Next.js）寫的。",
+      "steps": ["挑一套（新手推薦 Mantine 或 MUI；想自己掌控樣式選 shadcn/ui）。", "照官網用 npm 安裝。", "照文件範例 import 元件使用。"],
+      "caution": "一個專案只選一套元件庫；不會 React 的話，先從「CSS 框架」學起。",
+      "picks": [
+        {"name": "shadcn/ui", "why": "把元件程式碼直接複製進你的專案，想怎麼改就怎麼改，現在最流行。"},
+        {"name": "Material UI", "why": "Google Material 風格、元件最齊全、資料最多。"},
+        {"name": "Mantine", "why": "文件清楚、內建上百個元件和工具，新手友善。"},
+        {"name": "Ant Design", "why": "後台管理系統常用，表格、表單特別強，中文文件完整。"}
+      ]
+    },
+    "vue-ui-libraries": {
+      "zh": "Vue 元件庫", "theme": "components",
+      "what": "給 Vue 用的元件庫。",
+      "when": "你的專案是用 Vue（或 Nuxt）寫的。",
+      "steps": ["挑一套（Element Plus、Vuetify、Naive UI 都很常用）。", "照官網用 npm 安裝並在 main.js 註冊。", "照文件範例使用元件。"],
+      "caution": "注意元件庫支援的是 Vue 2 還是 Vue 3，新專案選支援 Vue 3 的。",
+      "picks": [
+        {"name": "Vuetify", "why": "Material 風格，元件完整，Vue 社群用很多。"},
+        {"name": "Element", "why": "台灣、中國的後台系統很常見，中文文件完整。"},
+        {"name": "Naive UI", "why": "Vue 3 專用、TypeScript 友善、主題好調整。"},
+        {"name": "Quasar", "why": "一套程式同時做網頁、手機 App、桌面程式。"}
+      ]
+    },
+    "angular-ui-libraries": {
+      "zh": "Angular 元件庫", "theme": "components",
+      "what": "給 Angular 用的元件庫。",
+      "when": "你的專案是用 Angular 寫的。",
+      "steps": ["挑一套（官方的 Angular Material 最穩）。", "用 ng add 指令安裝。", "在模組或元件中 import 後使用。"],
+      "caution": "注意元件庫支援的 Angular 版本要和你的專案相同。",
+      "picks": [
+        {"name": "Material Angular", "why": "Angular 官方團隊維護，最穩定。"},
+        {"name": "PrimeNG", "why": "元件超多，表格與圖表功能完整。"},
+        {"name": "NG Zorro", "why": "Ant Design 的 Angular 版，適合後台系統。"}
+      ]
+    },
+    "svelte-ui-libraries": {
+      "zh": "Svelte 元件庫", "theme": "components",
+      "what": "給 Svelte 用的元件庫。",
+      "when": "你的專案是用 Svelte（或 SvelteKit）寫的。",
+      "steps": ["挑一套（shadcn-svelte 或 Skeleton）。", "照官網用 npm 安裝。", "照文件範例使用元件。"],
+      "caution": "Svelte 生態系較小，選維護還很活躍的元件庫。",
+      "picks": [
+        {"name": "shadcn-svelte", "why": "shadcn/ui 的 Svelte 版，元件放在自己專案裡隨意改。"},
+        {"name": "Skeleton", "why": "搭配 Tailwind 的 Svelte 元件與主題系統。"},
+        {"name": "Flowbite-Svelte", "why": "Flowbite 的 Svelte 版，元件多。"}
+      ]
+    },
+    "react-native-ui-libraries": {
+      "zh": "React Native 元件庫", "theme": "components",
+      "what": "給 React Native（手機 App）用的元件庫。",
+      "when": "你在用 React Native 或 Expo 做手機 App。",
+      "steps": ["挑一套（React Native Paper 或 Tamagui）。", "照官網用 npm 安裝。", "在畫面中 import 元件使用。"],
+      "caution": "這些只能用在手機 App，網頁上不能用。",
+      "picks": [
+        {"name": "React Native Paper", "why": "Material 風格，文件清楚、穩定。"},
+        {"name": "Tamagui", "why": "同一套元件可以同時用在網頁和 App，效能好。"},
+        {"name": "React Native Elements", "why": "老牌、簡單、範例多。"}
+      ]
+    },
+    "design-systems--style-guides": {
+      "zh": "設計系統與規範", "theme": "inspiration",
+      "what": "大公司公開的設計規範：顏色、字型、間距、元件該怎麼用，以及 UX 原則。",
+      "when": "想知道「專業的介面是怎麼設計的」、或自己的網站想要一致的風格。",
+      "steps": ["先讀 Laws of UX，理解幾個基本的使用者心理原則。", "挑一套喜歡的設計系統（例如 Material Design），看它的顏色、間距、按鈕規範。", "幫自己的網站寫一頁小規範：主色、字型、圓角、間距。"],
+      "caution": "規範是拿來參考的，不用全部照抄；最重要的是自己網站前後一致。",
+      "picks": [
+        {"name": "Laws of UX", "why": "用圖解說明介面設計背後的心理學原則，新手必讀。"},
+        {"name": "Material Design", "why": "Google 的設計系統，最完整的學習教材。"},
+        {"name": "Apple Design Resources", "why": "Apple 官方設計資源，做 iPhone App 必看。"},
+        {"name": "Checklist Design", "why": "各種頁面（登入、購物車）該有哪些元素的檢查清單。"}
+      ]
+    },
+    "online-design-tools": {
+      "zh": "線上設計工具", "theme": "tools",
+      "what": "在瀏覽器就能用的設計工具：介面設計、修圖、去背、流程圖、CSS 產生器。",
+      "when": "要畫網站草稿、修一張圖、做流程圖，或產生一段 CSS（陰影、圓角、格線）。",
+      "steps": ["畫介面草稿用 Figma 或 Penpot；修圖用 Photopea；畫流程圖用 Excalidraw。", "註冊（部分不用註冊），從範本開始。", "做完匯出圖片，或把 CSS 產生器的程式碼複製到專案。"],
+      "caution": "上傳到線上工具的圖片會經過別人的伺服器，私人照片或公司機密要小心。",
+      "picks": [
+        {"name": "Figma", "why": "業界標準的介面設計工具，免費版就夠個人學習。"},
+        {"name": "Photopea", "why": "在瀏覽器裡的 Photoshop，能開 PSD 檔，免安裝。"},
+        {"name": "Excalidraw", "why": "手繪風白板，畫流程圖和草稿最快。"},
+        {"name": "RemoveBG", "why": "一鍵去背，做商品圖、大頭貼很方便。"}
+      ]
+    },
+    "downloadable-design-software": {
+      "zh": "可下載的設計軟體", "theme": "tools",
+      "what": "免費的桌面設計軟體，可以取代 Photoshop、Illustrator 等付費軟體。",
+      "when": "需要離線工作、處理大檔案，或想要專業但免費的軟體。",
+      "steps": ["修照片選 GIMP、畫向量圖選 Inkscape、數位繪圖選 Krita、3D 選 Blender。", "到官網下載安裝（只從官網下載）。", "跟著官網或 YouTube 的入門教學做一個小作品。"],
+      "caution": "只從官方網站下載，避免下載到被加料的安裝檔。",
+      "picks": [
+        {"name": "Gimp", "why": "免費開源的修圖軟體，最接近 Photoshop。"},
+        {"name": "Inkscape", "why": "免費的向量繪圖軟體，可以做 Logo、SVG 插圖。"},
+        {"name": "Krita", "why": "免費的數位繪圖軟體，畫插畫很好用。"},
+        {"name": "Blender", "why": "免費的 3D 軟體，建模、動畫、算圖都能做。"}
+      ]
+    },
+    "design-inspiration": {
+      "zh": "設計靈感", "theme": "inspiration",
+      "what": "收集優秀網站、App 畫面和設計作品的展示網站。",
+      "when": "開始做網站前不知道要怎麼排版，或想看看別人的首頁怎麼設計。",
+      "steps": ["想好你要做什麼類型（作品集、商店、活動頁）。", "在靈感網站搜尋同類型，收藏 3～5 個喜歡的。", "寫下你喜歡它們的哪裡（配色、排版、字型），再做自己的版本。"],
+      "caution": "參考可以，不要整個抄；學的是排版和節奏，不是照搬圖片和文字。",
+      "picks": [
+        {"name": "Dribbble", "why": "設計師分享的介面作品，看最新的視覺風格。"},
+        {"name": "Land Book", "why": "依類型分類的真實網站首頁，找排版靈感很快。"},
+        {"name": "Awwwards", "why": "全球得獎網站，看最頂尖的網頁設計。"},
+        {"name": "Frontend Mentor", "why": "給你設計稿讓你練習做成網頁，最適合自學練功。"}
+      ]
+    },
+    "image-compression": {
+      "zh": "圖片壓縮", "theme": "tools",
+      "what": "把圖片檔案變小、轉格式、調整尺寸的工具。",
+      "when": "網站圖片放上去之前；網頁打開很慢的時候，八成是圖片太大。",
+      "steps": ["先把圖片尺寸縮到實際顯示的大小（例如寬 1200px）。", "丟進 Squoosh 或 TinyPNG 壓縮，盡量轉成 WebP。", "比較壓縮前後畫質，可以接受就用壓縮後的檔案。"],
+      "caution": "一張網頁圖片最好在 200KB 以下；SVG 檔用 SvgOMG 壓縮。",
+      "picks": [
+        {"name": "Squoosh.app", "why": "Google 做的，在瀏覽器裡壓縮（圖片不會上傳），可以左右對比畫質。"},
+        {"name": "TinyPNG", "why": "拖進去就壓縮，PNG、JPG、WebP 都可以。"},
+        {"name": "SvgOMG", "why": "把 SVG 檔案的多餘程式碼清掉，變小很多。"},
+        {"name": "BulkResizePhotos", "why": "一次調整很多張圖片的尺寸，不用上傳。"}
+      ]
+    },
+    "chrome-extensions": {
+      "zh": "Chrome 外掛", "theme": "tools",
+      "what": "給設計師和網頁開發者用的 Chrome 瀏覽器外掛。",
+      "when": "想知道別的網站用了什麼字型、顏色、技術，或想檢查自己網站的問題。",
+      "steps": ["到 Chrome 線上應用程式商店搜尋外掛名稱。", "按「加到 Chrome」，並把它釘選在工具列。", "打開任何網站，點外掛圖示使用。"],
+      "caution": "外掛可以讀取你瀏覽的網頁，只裝需要的、評價好的，不用時可以停用。",
+      "picks": [
+        {"name": "WhatFont", "why": "滑到文字上就知道是什麼字型。"},
+        {"name": "ColorZilla", "why": "吸取網頁上任何顏色的色碼。"},
+        {"name": "Wappalyzer", "why": "看別人的網站用了什麼框架和技術。"},
+        {"name": "Lighthouse", "why": "幫網站的速度、無障礙、SEO 打分數並告訴你怎麼改。"}
+      ]
+    },
+    "firefox-extensions": {
+      "zh": "Firefox 外掛", "theme": "tools",
+      "what": "給設計師和網頁開發者用的 Firefox 瀏覽器外掛，很多和 Chrome 版相同。",
+      "when": "你用 Firefox 瀏覽器，想要和 Chrome 外掛一樣的功能。",
+      "steps": ["到 Firefox 附加元件網站搜尋外掛名稱。", "按「新增至 Firefox」。", "打開任何網站，點外掛圖示使用。"],
+      "caution": "Firefox 本身的開發者工具（F12）就很強，例如格線與字型檢查，先試試內建的。",
+      "picks": [
+        {"name": "WhatFont", "why": "滑到文字上就知道是什麼字型。"},
+        {"name": "ColorZilla", "why": "吸取網頁上任何顏色的色碼。"},
+        {"name": "Fireshot - Full Page Screen Capture", "why": "把整頁網頁截成一張長圖。"}
+      ]
+    },
+    "ai-graphic-design-tools": {
+      "zh": "AI 設計工具", "theme": "tools",
+      "what": "用 AI 產生圖片、介面草稿、圖表或 SVG 的工具。",
+      "when": "想快速產生一張示意圖、一個介面點子，或把模糊的圖片變清楚。",
+      "steps": ["用英文清楚描述你要的東西（主題、風格、顏色）。", "產生幾個版本，挑最接近的再修改描述。", "下載後確認授權，再放進作品。"],
+      "caution": "AI 產生的圖可能有版權爭議或奇怪的細節；免費額度通常有限。",
+      "picks": [
+        {"name": "Leonardo.Ai", "why": "功能完整的 AI 繪圖平台，每天有免費額度。"},
+        {"name": "PolyGlyph", "why": "用文字產生 SVG 向量圖，還能在瀏覽器裡繼續編輯。"},
+        {"name": "Free AI Diagram Generator", "why": "用文字描述就產生流程圖、架構圖。"}
+      ]
+    },
+    "others": {
+      "zh": "其他實用工具", "theme": "inspiration",
+      "what": "不好分類但很實用的東西：速查表、相容性查詢、線上練習、各種小工具。",
+      "when": "寫程式卡住要查語法、想知道某個 CSS 功能瀏覽器支不支援，或想邊玩邊學。",
+      "steps": ["查語法用 DevDocs 或 Devhints.io。", "不確定瀏覽器支援度就查 Can I Use。", "想練習就玩 flexboxfroggy、到 Codepen 試寫程式。"],
+      "caution": "很多是個人做的小網站，可能哪天就關閉了；重要的東西記得自己存一份。",
+      "picks": [
+        {"name": "Can I Use", "why": "查某個 CSS／JS 功能哪些瀏覽器支援，寫網頁必備。"},
+        {"name": "flexboxfroggy", "why": "用遊戲學 CSS Flexbox 排版，邊玩邊學。"},
+        {"name": "Codepen", "why": "線上寫 HTML/CSS/JS 立刻看到結果，還能看別人的作品。"},
+        {"name": "DevDocs", "why": "把各種程式文件整合在一起，搜尋很快。"}
+      ]
+    }
+  },
+  "paths": [
+    {
+      "id": "first-site", "zh": "做我的第一個網站",
+      "summary": "從零開始做一個好看的個人網站，照這個順序逛分類。",
+      "steps": ["design-inspiration", "html--css-templates", "colors", "fonts", "icons", "stock-photos", "image-compression", "favicons"]
+    },
+    {
+      "id": "portfolio", "zh": "做作品集",
+      "summary": "讓作品看起來專業：好的排版、樣機展示和技術圖示。",
+      "steps": ["design-inspiration", "css-frameworks", "fonts", "icon-fonts", "product--image-mockups", "image-compression"]
+    },
+    {
+      "id": "app-ui", "zh": "用框架做 App 介面",
+      "summary": "已經會一點 React／Vue，想做出像樣的應用程式畫面。",
+      "steps": ["design-systems--style-guides", "online-design-tools", "react-ui-libraries", "vue-ui-libraries", "icons", "javascript-chart-libraries"]
+    },
+    {
+      "id": "motion", "zh": "讓網頁動起來",
+      "summary": "從簡單的淡入，到捲動效果和輪播圖。",
+      "steps": ["css-animations", "javascript-animation-libraries", "vectors--clip-art", "stock-videos"]
+    }
+  ]
+}
