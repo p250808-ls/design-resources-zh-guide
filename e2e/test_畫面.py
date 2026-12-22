@@ -145,6 +145,20 @@ def _no_scroll(page: Page):
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
 
 
+@then("同一排的卡片一樣高")
+def _same_height(page: Page):
+    expect(page.locator("h1")).to_be_visible()
+    boxes = page.locator(".grid > li").evaluate_all(
+        "els => els.map(li => { const c = li.matches('.card') ? li : li.querySelector('.card');"
+        " const r = c.getBoundingClientRect(); return [Math.round(li.getBoundingClientRect().top), r.height]; })"
+    )
+    rows: dict[int, list[float]] = {}
+    for top, height in boxes:
+        rows.setdefault(top, []).append(height)
+    uneven = {top: hs for top, hs in rows.items() if max(hs) - min(hs) > 1}
+    assert boxes and not uneven, f"同一排卡片高度不同：{uneven}"
+
+
 @then(parsers.re(r"無障礙檢查沒有「(?P<a>.+)」或「(?P<b>.+)」的問題"))
 def _axe(page: Page, a, b):
     levels = [k for k, v in SERIOUS.items() if v in (a, b)]
